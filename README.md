@@ -8,6 +8,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-data-150458?logo=pandas&logoColor=white)
 ![matplotlib](https://img.shields.io/badge/matplotlib-plots-11557C)
+[![CI](https://github.com/Akshayconqurers/ml-journey/actions/workflows/ci.yml/badge.svg)](https://github.com/Akshayconqurers/ml-journey/actions)
 ![Status](https://img.shields.io/badge/status-learning%20in%20public-brightgreen)
 
 </div>
@@ -25,6 +26,7 @@ A hands-on repo where I learn ML by building small, working projects, starting w
 | 1 | Reproducible ML pipeline | [`day01_ml_pipeline.py`](day01_ml_pipeline.py) | [Revision PDF](notes/Day01_Revision.pdf) |
 | 2 | First model, step by step (warm-up) | [`day02_first_model_step_by_step.py`](day02_first_model_step_by_step.py) | |
 | 2 | Explore data and run experiments | [`day02_explore_and_experiment.py`](day02_explore_and_experiment.py) | [Day 2 notes](notes/day02_notes.md) |
+| 3 | Real messy data + GridSearchCV | [`day03_real_data_and_tuning.py`](day03_real_data_and_tuning.py) | [Day 3 notes](notes/day03_notes.md) |
 
 ---
 
@@ -78,6 +80,31 @@ Two habits that surround every model: **look at the data first** (EDA), then **r
 
 ---
 
+## 🚢 Day 3: Real Data + Automatic Tuning
+
+Predicting **Titanic survival** from a messy real-world CSV ([`data/titanic.csv`](data/titanic.csv)):
+
+- Handled **missing values** and **text columns** inside a pipeline (`ColumnTransformer`)
+- Caught a **leakage column** (`alive` is just the answer in disguise) and removed it
+- Tuned a Random Forest automatically with **`GridSearchCV`**
+
+| Model | CV accuracy |
+|---|---|
+| Baseline | 0.617 |
+| Logistic Regression | 0.802 |
+| **Random Forest (tuned)** | **0.826** |
+
+Test accuracy **0.81**, but recall for survivors is only **0.59**. Accuracy alone hides that.
+
+<table>
+  <tr>
+    <td><img src="images/day03_feature_importance.png" alt="Feature importance" width="400"></td>
+    <td><img src="images/day03_confusion_matrix.png" alt="Confusion matrix" width="350"></td>
+  </tr>
+</table>
+
+---
+
 ## ⚡ Quick start
 
 ```bash
@@ -87,9 +114,10 @@ pip install -r requirements.txt
 
 python day01_ml_pipeline.py
 python day02_explore_and_experiment.py
+python day03_real_data_and_tuning.py
 ```
 
-Day 1 writes to `artifacts/`; Day 2 writes charts to `images/`.
+Models are saved to `artifacts/`; charts are saved to `images/`.
 
 ## 🗂️ Structure
 
@@ -98,8 +126,11 @@ ml-journey/
 ├── day01_ml_pipeline.py                 # reproducible pipeline + model comparison
 ├── day02_first_model_step_by_step.py    # beginner walkthrough (iris)
 ├── day02_explore_and_experiment.py      # EDA, tuning k, confusion matrix
+├── day03_real_data_and_tuning.py        # messy CSV, preprocessing, GridSearchCV
+├── data/                                # datasets (titanic.csv)
 ├── notes/                               # study notes and revision material
 ├── images/                              # charts used in this README
+├── .github/workflows/ci.yml             # runs every script on each push
 ├── requirements.txt
 └── README.md
 ```
@@ -108,8 +139,8 @@ ml-journey/
 
 - [x] Day 1: Reproducible scikit-learn pipeline
 - [x] Day 2: Explore data, run experiments, confusion matrix
-- [ ] Use my own dataset (CSV)
-- [ ] Hyperparameter tuning with `GridSearchCV`
+- [x] Day 3: Real CSV data, preprocessing and `GridSearchCV`
+- [ ] Feature engineering + saving/loading models for predictions
 - [ ] Neural network with PyTorch
 - [ ] GenAI / LLM mini-projects
 
