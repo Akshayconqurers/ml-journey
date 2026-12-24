@@ -27,6 +27,7 @@ A hands-on repo where I learn ML by building small, working projects, starting w
 | 2 | First model, step by step (warm-up) | [`day02_first_model_step_by_step.py`](day02_first_model_step_by_step.py) | |
 | 2 | Explore data and run experiments | [`day02_explore_and_experiment.py`](day02_explore_and_experiment.py) | [Day 2 notes](notes/day02_notes.md) |
 | 3 | Real messy data + GridSearchCV | [`day03_real_data_and_tuning.py`](day03_real_data_and_tuning.py) | [Day 3 notes](notes/day03_notes.md) |
+| 4 | Feature engineering + predicting with a saved model | [`day04_feature_engineering.py`](day04_feature_engineering.py), [`day04_predict.py`](day04_predict.py) | [Day 4 notes](notes/day04_notes.md) |
 
 ---
 
@@ -105,6 +106,29 @@ Test accuracy **0.81**, but recall for survivors is only **0.59**. Accuracy alon
 
 ---
 
+## 🔮 Day 4: Feature Engineering + Using the Model
+
+Built better inputs and turned the model into something **usable**:
+
+- Created new features (`family_size`, `is_alone`, `fare_per_person`, `age_missing`) **inside the pipeline**, so the saved model accepts raw data
+- Compared setups on accuracy, **recall** and F1, not accuracy alone
+- Loaded the saved model in a separate script to predict for new passengers (`day04_predict.py`)
+
+| Setup | Accuracy | Survivor recall | F1 |
+|---|---|---|---|
+| Day 3 features | 0.826 | 0.681 | 0.749 |
+| + engineered features | 0.812 | 0.674 | 0.732 |
+| **+ `class_weight="balanced"`** | 0.823 | **0.795** | **0.776** |
+
+💡 The new features alone did not help. Balancing the classes did, raising survivor recall from 0.68 to 0.80.
+
+```text
+Class 1, female, age 28.0: 98% chance -> SURVIVES
+Class 3, male  , age 35.0: 15% chance -> does not survive
+```
+
+---
+
 ## ⚡ Quick start
 
 ```bash
@@ -115,6 +139,8 @@ pip install -r requirements.txt
 python day01_ml_pipeline.py
 python day02_explore_and_experiment.py
 python day03_real_data_and_tuning.py
+python day04_feature_engineering.py   # trains and saves the model
+python day04_predict.py               # loads it and predicts
 ```
 
 Models are saved to `artifacts/`; charts are saved to `images/`.
@@ -127,6 +153,9 @@ ml-journey/
 ├── day02_first_model_step_by_step.py    # beginner walkthrough (iris)
 ├── day02_explore_and_experiment.py      # EDA, tuning k, confusion matrix
 ├── day03_real_data_and_tuning.py        # messy CSV, preprocessing, GridSearchCV
+├── day04_feature_engineering.py         # new features, metric comparison, save model
+├── day04_predict.py                     # load saved model, predict new passengers
+├── features.py                          # shared feature code (importable by any script)
 ├── data/                                # datasets (titanic.csv)
 ├── notes/                               # study notes and revision material
 ├── images/                              # charts used in this README
@@ -140,7 +169,8 @@ ml-journey/
 - [x] Day 1: Reproducible scikit-learn pipeline
 - [x] Day 2: Explore data, run experiments, confusion matrix
 - [x] Day 3: Real CSV data, preprocessing and `GridSearchCV`
-- [ ] Feature engineering + saving/loading models for predictions
+- [x] Day 4: Feature engineering, saving and loading a model for predictions
+- [ ] Serve the model as an API (FastAPI) + Docker
 - [ ] Neural network with PyTorch
 - [ ] GenAI / LLM mini-projects
 
